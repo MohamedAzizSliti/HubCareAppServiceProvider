@@ -68,11 +68,14 @@ class _ChangePasswordState extends State<ChangePassword> {
   @override
   void initState() {
     super.initState();
-    SharedPreference.getString(AppConstants.loginToken).then((v){
+    SharedPreference.getString(AppConstants.loginToken).then((value) {
       setState(() {
-        token = v;
+        token = value;
+        debugPrint('token : $token');
+
       });
     });
+
   }
 
   @override
@@ -387,7 +390,7 @@ class _ChangePasswordState extends State<ChangePassword> {
         "newPassword": newPasswordController.text,
       };
       var jsonParam = json.encode(data);
-      HttpService.putJsonWithHeader(BaseUrl.changePassword, jsonParam,token).then((response) {
+      HttpService.putJsonWithHeader(BaseUrl.changePassword, jsonParam,"Bearer $token").then((response) {
         setState(() {
           Map<String, dynamic> responseJson = json.decode(response.body);
           // Loader.hide();

@@ -35,6 +35,8 @@ class RegisterationController extends GetxController {
   var image1 ="";
   var image2 ="";
   var image3 ="";
+  var image4 ="";
+  var image5 ="";
   var token ="";
   Map<String, dynamic> userFields ={};
 
@@ -44,10 +46,18 @@ class RegisterationController extends GetxController {
 
   Future registrationResponse() async{
     isLoading(true);
-    Map<String, String> userImages = {
+    /*Map<String, String> userImages = {
       "govtId": image1, // Profile picture
       "supportingDocument": image2,   // Cover image
       "nationalId": image3, // ID proof image
+    };*/
+
+    Map<String, String> userImages = {
+      "govtId": image1, // QID sent in it
+      "supportingDocument": image2,   // supporting docs
+      "cr": image3, // CR
+      "trade_doc": image4, // Trade Doc image
+      "establishment_card": image5, // Establishment Card image
     };
 debugPrint(BaseUrl.signUp);
     HttpService.multipartWithoutList(

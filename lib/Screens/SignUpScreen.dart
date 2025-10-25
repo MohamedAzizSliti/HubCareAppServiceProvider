@@ -50,6 +50,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
   TextEditingController passwordController = TextEditingController();
   TextEditingController confirmPasswordController = TextEditingController();
   TextEditingController addressController = TextEditingController();
+  String? fullPhoneNumber; // e.g. +97450123456
+  String? countryCode;     // e.g. +974
+  String? phoneNumber;     // e.g. 50123456
 
   bool _isVisible = false;
   bool _isVisible1 = false;
@@ -274,7 +277,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                 counterText: "",
                 contentPadding: const EdgeInsets.all(7),
               ),
-              initialCountryCode: 'IN',
+              initialCountryCode: 'QA',
               validator: (value) {
                 if (value == null || value.number.isEmpty) {
                   return 'Please enter a phone number';
@@ -286,7 +289,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
               },
               onChanged: (phone) {
                 setState(() {
-                  debugPrint(phone.completeNumber);
+                  countryCode = phone.countryCode; // e.g. +974
+                  phoneNumber = phone.number;       // e.g. 50123456
+                  fullPhoneNumber = phone.completeNumber; // e.g. +97450123456
                 });
               },
             ),
@@ -778,6 +783,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           "companyname": companyController.text,
                           "name": nameController.text,
                           "email": emailController.text,
+                          "country_code": countryCode.toString(),
                           "phone": phoneController.text,
                           "companyaddress": addressController.text,
                           "password": passwordController.text,

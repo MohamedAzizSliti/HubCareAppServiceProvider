@@ -1,0 +1,2 @@
+/Users/apple/Documents/GitHub/hubcare_service_provider/android/app/.cxx/Debug/1h3b3z1f/x86_64/CMakeFiles/edit_cache.dir
+/Users/apple/Documents/GitHub/hubcare_service_provider/android/app/.cxx/Debug/1h3b3z1f/x86_64/CMakeFiles/rebuild_cache.dir
