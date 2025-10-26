@@ -59,6 +59,7 @@ class _AddServiceState extends State<AddService> {
     });
     SharedPreference.getString(AppConstants.categoryId).then((value) {
       setState(() {
+        print('CATEGORY ID-> '+ value.toString());
         providerCategoryId = value;
         getSubCategoryLists(providerCategoryId);
       });
