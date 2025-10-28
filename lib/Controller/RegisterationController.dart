@@ -68,6 +68,8 @@ debugPrint(BaseUrl.signUp);
       images: userImages,
       onSuccess: (response) {
         isLoading(false);
+        SharedPreference.putString(AppConstants.userId, response['userid']);
+
         SharedPreference.putString(AppConstants.loginToken, response['token']);
         SharedPreference.putBool(AppConstants.isLogin, true);
         Get.offAll(()=> DocSubmitSuccessfully());

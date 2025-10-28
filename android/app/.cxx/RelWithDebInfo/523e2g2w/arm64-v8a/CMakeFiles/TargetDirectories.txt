@@ -1,0 +1,2 @@
+/Users/apple/Documents/GitHub/hubcare_service_provider/android/app/.cxx/RelWithDebInfo/523e2g2w/arm64-v8a/CMakeFiles/edit_cache.dir
+/Users/apple/Documents/GitHub/hubcare_service_provider/android/app/.cxx/RelWithDebInfo/523e2g2w/arm64-v8a/CMakeFiles/rebuild_cache.dir
