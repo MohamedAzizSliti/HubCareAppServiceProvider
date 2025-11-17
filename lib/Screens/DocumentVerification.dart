@@ -297,7 +297,7 @@ class _DocumentVerificationState extends State<DocumentVerification> {
                           children: [
                             ConstImage().buildSvgImage('upload.svg', 60),
                             const SizedBox(width: 7),
-                            Expanded(
+                            Expanded (
                               child: Column(
                                 crossAxisAlignment:
                                 CrossAxisAlignment.start,
@@ -341,9 +341,9 @@ class _DocumentVerificationState extends State<DocumentVerification> {
                           onPressed: () {
                             if (_pickedImage11.path.isEmpty) {
                               _showToast('please add image of Qatar ID');
-                            } else if (_pickedImage12.path.isEmpty) {
+                            } /*else if (_pickedImage12.path.isEmpty) {
                               _showToast('please add image of Supporting Documents');
-                            } else if (_pickedImage13.path.isEmpty) {
+                            }*/ else if (_pickedImage13.path.isEmpty) {
                               _showToast('please add image of CR');
                             } else if (_pickedImage14.path.isEmpty) {
                               _showToast('please add image of Trade License');
