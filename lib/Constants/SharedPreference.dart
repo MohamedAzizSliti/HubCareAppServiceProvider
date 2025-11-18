@@ -50,7 +50,7 @@ class SharedPreference {
 
   /// Get boolean value
   /// Argument [key]
-  static dynamic getBool(key) async {
+  static Future<bool?> getBool(key) async {
     Future<SharedPreferences> prefs0 = SharedPreferences.getInstance();
     final SharedPreferences prefs = await prefs0;
     bool? res = prefs.getBool("$key");

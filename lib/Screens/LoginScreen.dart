@@ -1,6 +1,7 @@
 
 import 'dart:convert';
 
+import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
@@ -54,13 +55,29 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   getFirebaseToken(){
-    // NotificationPermissions.requestNotificationPermissions();
-    FirebaseMessaging.instance.requestPermission();
-    FirebaseMessaging.instance.getToken().then((value) {
-      String token = value!;
-      deviceToken = token;
-      debugPrint(" FirebaseToken == $token");
-    });
+    // Skip Firebase if not initialized
+    if (Firebase.apps.isEmpty) {
+      debugPrint("Firebase not initialized, skipping token");
+      deviceToken = ""; // Set empty token if Firebase is not available
+      return;
+    }
+    
+    try {
+      FirebaseMessaging.instance.requestPermission();
+      FirebaseMessaging.instance.getToken().then((value) {
+        if (value != null) {
+          String token = value;
+          deviceToken = token;
+          debugPrint(" FirebaseToken == $token");
+        }
+      }).catchError((error) {
+        debugPrint("Firebase token error: $error");
+        deviceToken = ""; // Set empty token if Firebase fails
+      });
+    } catch (e) {
+      debugPrint("Firebase error: $e");
+      deviceToken = ""; // Set empty token if Firebase fails
+    }
   }
 
   @override

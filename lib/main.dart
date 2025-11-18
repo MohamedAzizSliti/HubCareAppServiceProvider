@@ -10,8 +10,14 @@ import 'package:hubcare_service_provider/Screens/HomeScreen.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // Initialize Firebase
-  await Firebase.initializeApp();
+  // Initialize Firebase (ignore errors if config file is missing)
+  try {
+    await Firebase.initializeApp();
+  } catch (e) {
+    // Firebase config file (google-services.json) is missing
+    // App will continue without Firebase features
+    debugPrint('Firebase initialization skipped: $e');
+  }
 
   // Initialize Easy Localization
   await EasyLocalization.ensureInitialized();
@@ -46,13 +52,28 @@ class MyApp extends StatelessWidget {
   }
 
   Widget _getInitialScreen() {
-    // Check if user is already logged in
-    bool isLoggedIn = SharedPreference.getBool(AppConstants.isLogin) ?? false;
+    // Check if user is already logged in (async call)
+    return FutureBuilder<bool?>(
+      future: SharedPreference.getBool(AppConstants.isLogin),
+      builder: (context, snapshot) {
+        // Show loading indicator while checking login status
+        if (snapshot.connectionState == ConnectionState.waiting) {
+          return const Scaffold(
+            body: Center(
+              child: CircularProgressIndicator(),
+            ),
+          );
+        }
 
-    if (isLoggedIn) {
-      return const HomeScreen();
-    } else {
-      return const LoginScreen();
-    }
+        // Get login status, default to false if null
+        bool isLoggedIn = snapshot.data ?? false;
+
+        if (isLoggedIn) {
+          return const HomeScreen();
+        } else {
+          return const LoginScreen();
+        }
+      },
+    );
   }
 }
